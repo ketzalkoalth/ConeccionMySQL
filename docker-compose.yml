@@ -1,0 +1,23 @@
+services:
+  mysql_db:
+    image: mysql:8.0
+    environment:
+      - MYSQL_DB=auth_db
+      - MYSQL_DATABASE=auth_db
+      - MYSQL_USER=root
+      - MYSQL_PASSWORD=123456
+      - MYSQL_ROOT_PASSWORD=123456
+    ports:
+      - '3307:3306'
+    volumes:
+      - ./mysql_data:/var/lib/mysql
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: phpmyadmin_container
+    environment:
+      - PMA_HOST=mysql_db
+      - PMA_PORT=3306
+    ports:
+      - '8080:80'
+    depends_on:
+      - mysql_db
